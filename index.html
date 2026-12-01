@@ -16,7 +16,10 @@ html[data-theme='light']{--bg:#f6f3ec;--panel:#ffffff;--text:#191713;--muted:#77
 body{margin:0;background:var(--bg);color:var(--text);font:500 15px/1.45 Manrope,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 8px) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 24px) env(safe-area-inset-left)}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 h1{font-family:Fraunces,serif;font-weight:600;font-size:34px;margin:18px 0 6px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.persons{display:flex;gap:8px;margin:0 0 12px}
+.ptab{flex:1;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:11px;font:700 15px Manrope,sans-serif;color:var(--muted);cursor:pointer}
+.ptab.on{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:var(--shadow)}
 .tabs{display:flex;gap:4px;background:var(--chip);padding:4px;border-radius:14px}
 .tab{flex:1;border:0;background:transparent;padding:10px;border-radius:11px;font:600 14px Manrope,sans-serif;color:var(--muted);cursor:pointer}
 .tab.on{background:var(--panel);color:var(--text);box-shadow:var(--shadow)}
@@ -47,9 +50,10 @@ footer p{color:var(--muted);font-size:12px;margin:26px 0 10px}
 <body>
 <header class="wrap">
 <h1>Кешбэк в декабре</h1>
-<p class="sub">Где и сколько возвращают в этом месяце. Обновлено 1 декабря 2026.</p>
+<p class="sub">Где и сколько возвращают в этом месяце. Обновлено 2 декабря 2026.</p>
 </header>
 <main class="wrap">
+<div class="persons" id="persons"><button class="ptab on" type="button" data-w="e">Евгений</button><button class="ptab" type="button" data-w="a">Анастасия</button></div>
 <div class="tabs"><button class="tab on" type="button">По категориям</button><button class="tab" type="button">По банкам</button></div>
 <input id="q" class="search" type="search" placeholder="Поиск: магазин, категория или банк">
 <div id="chips" class="chips"></div>
@@ -65,89 +69,94 @@ var S={
  al:{n:'Альфа-Банк',s:'А',bg:'#EF3124',fg:'#fff',info:'Категории месяца и Суперкешбэк'},
  yp:{n:'Яндекс Пэй',s:'Я',bg:'#FC3F1D',fg:'#fff',info:'Карта Пэй, кешбэк в баллах Плюса'},
  yr:{n:'Яндекс Про',s:'Я',bg:'#111',fg:'#FFD21E',info:'Карта Про, кешбэк в баллах Плюса'},
- sb:{n:'Сбербанк',s:'С',bg:'#21A038',fg:'#fff',info:'Категории Евгения — со СберПрайм; карта Анастасии — без подписки'}
+ sb:{n:'Сбербанк',s:'С',bg:'#21A038',fg:'#fff',info:'Категории действуют со СберПрайм',ia:'Категории без СберПрайм'}
 };
 var G=['🛒 Продукты','🍔 Кафе и фастфуд','🚕 Транспорт','⛽ Топливо','👶 Дети','💊 Аптеки и медицина','👕 Одежда и обувь','🏠 Дом и авто','✈️ Путешествия','💻 Цифровые товары','🎁 Акции недели','🏷️ Все покупки','💄 Красота и косметика','📚 Книги и канцтовары','🎭 Развлечения','🛍️ Маркетплейсы','🐾 Товары для питомцев','💍 Ювелирные изделия'];
 var D=[
- // Евгений · Яндекс Пэй
- {b:'yp',g:0,n:'Монетка',r:20,t:'карта Пэй'},
- {b:'yp',g:0,n:'Верный',r:22,t:'через QR-код Яндекс Пэй'},
- {b:'yp',g:0,n:'ВинЛаб',r:12,t:'через QR-код Яндекс Пэй'},
- {b:'yp',g:0,n:'Супермаркеты',r:3,t:'онлайн и на кассе'},
- {b:'yp',g:1,n:'Кафе, бары и рестораны',r:3,t:'онлайн и на кассе'},
- {b:'yp',g:1,n:'БУРГЕР КИНГ',r:10,t:'через Яндекс Пэй'},
- {b:'yp',g:1,n:'Яндекс Еда и Деливери',r:-100,t:'акция Плюса, скидка'},
- {b:'yp',g:2,n:'Яндекс Такси',r:7,t:'Комфорт, Комфорт+ и Ultima'},
- {b:'yp',g:4,n:'Улыбка радуги',r:15,t:'карта Пэй'},
- {b:'yp',g:5,n:'СберЗдоровье',r:22,t:'партнёр Плюса'},
- {b:'yp',g:8,n:'PEGAS Touristik',r:5,t:'партнёр Плюса'},
- {b:'yp',g:12,n:'РИВ ГОШ',r:8,t:'партнёр Плюса'},
- {b:'yp',g:13,n:'Книги',r:10,t:'онлайн и на кассе'},
- {b:'yp',g:14,n:'Музторг',r:8,t:'партнёр Плюса'},
- {b:'yp',g:16,n:'Royal Canin',r:15,t:'партнёр Плюса'},
- {b:'yp',g:17,n:'ADAMAS',r:8,t:'партнёр Плюса'},
- // Анастасия · Яндекс Пэй
- {b:'yp',g:0,n:'Супермаркеты',r:7,t:'карта Анастасии, онлайн и на кассе'},
- {b:'yp',g:1,n:'Кафе, бары и рестораны',r:5,t:'карта Анастасии, онлайн и на кассе'},
- {b:'yp',g:2,n:'Яндекс Такси',r:5,t:'карта Анастасии · Комфорт, Комфорт+ и Ultima'},
- {b:'yp',g:6,n:'Одежда и обувь',r:5,t:'карта Анастасии, онлайн и на кассе'},
- {b:'yp',g:11,n:'Все покупки',r:2,t:'карта Анастасии, онлайн и на кассе'},
- // Евгений · Яндекс Про
- {b:'yr',g:1,n:'Кафе и рестораны',r:3,t:'онлайн и на кассе'},
- {b:'yr',g:5,n:'Медицина',r:10,t:'онлайн и на кассе'},
- {b:'yr',g:5,n:'Аптеки',r:8,t:'онлайн и на кассе'},
- {b:'yr',g:6,n:'Одежда и обувь',r:9,t:'онлайн и на кассе'},
- {b:'yr',g:7,n:'Товары для дома',r:5,t:'онлайн и на кассе'},
- {b:'yr',g:14,n:'Кино',r:2,t:'онлайн и на кассе'},
- // Евгений · Альфа-Банк
- {b:'al',g:7,n:'АВТОРУСЬ',r:10,t:'выбранная категория'},
- {b:'al',g:9,n:'Цифровые товары',r:5,t:'выбранная категория'},
- {b:'al',g:12,n:'РИВ ГОШ',r:19,t:'выбранная категория'},
- // Евгений · Ozon Банк
- {b:'oz',g:0,n:'Дикси Доставка',r:15},
- {b:'oz',g:0,n:'Яндекс Лавка',r:7},
- {b:'oz',g:1,n:'Додо Пицца',r:10,t:'партнёр'},
- {b:'oz',g:3,n:'Топливо и АЗС',r:5},
- {b:'oz',g:14,n:'Развлечения',r:5},
- // Евгений · Т-Банк
- {b:'tb',g:0,n:'Пятёрочка в Городе',r:12,t:'партнёр'},
- {b:'tb',g:7,n:'Автоуслуги',r:5},
- {b:'tb',g:11,n:'Все покупки',r:1},
- {b:'tb',g:13,n:'Книги и канцтовары',r:5},
- // Анастасия · Т-Банк
- {b:'tb',g:0,n:'Супермаркеты в Городе',r:17,t:'карта Анастасии · партнёр'},
- {b:'tb',g:5,n:'Аптеки Здравсити',r:7,t:'карта Анастасии · партнёр'},
- {b:'tb',g:5,n:'Аптеки',r:5,t:'карта Анастасии'},
- {b:'tb',g:15,n:'Маркетплейсы',r:3,t:'карта Анастасии'},
- // Евгений · Сбербанк
- {b:'sb',g:0,n:'Супермаркеты',r:2,t:'со СберПрайм'},
- {b:'sb',g:2,n:'Транспорт',r:10,t:'со СберПрайм'},
- {b:'sb',g:4,n:'Товары для детей',r:5,t:'со СберПрайм'},
- {b:'sb',g:7,n:'Автоуслуги',r:10,t:'со СберПрайм'},
- {b:'sb',g:11,n:'Все покупки',r:1,t:'по дебетовой карте, со СберПрайм'},
- // Анастасия · Сбербанк
- {b:'sb',g:0,n:'Супермаркеты',r:2,t:'карта Анастасии'},
- {b:'sb',g:1,n:'Фастфуд',r:4,t:'карта Анастасии'},
- {b:'sb',g:12,n:'Парфюмерия и косметика',r:5,t:'карта Анастасии'}
+ // ===== Евгений =====
+ // Яндекс Пэй
+ {w:'e',b:'yp',g:0,n:'Монетка',r:20,t:'карта Пэй'},
+ {w:'e',b:'yp',g:0,n:'Верный',r:22,t:'через QR-код Яндекс Пэй'},
+ {w:'e',b:'yp',g:0,n:'ВинЛаб',r:12,t:'через QR-код Яндекс Пэй'},
+ {w:'e',b:'yp',g:0,n:'Супермаркеты',r:3,t:'онлайн и на кассе'},
+ {w:'e',b:'yp',g:1,n:'Кафе, бары и рестораны',r:3,t:'онлайн и на кассе'},
+ {w:'e',b:'yp',g:1,n:'БУРГЕР КИНГ',r:10,t:'через Яндекс Пэй'},
+ {w:'e',b:'yp',g:1,n:'Яндекс Еда и Деливери',r:-100,t:'акция Плюса, скидка'},
+ {w:'e',b:'yp',g:2,n:'Яндекс Такси',r:7,t:'Комфорт, Комфорт+ и Ultima'},
+ {w:'e',b:'yp',g:4,n:'Улыбка радуги',r:15,t:'карта Пэй'},
+ {w:'e',b:'yp',g:5,n:'СберЗдоровье',r:22,t:'партнёр Плюса'},
+ {w:'e',b:'yp',g:8,n:'PEGAS Touristik',r:5,t:'партнёр Плюса'},
+ {w:'e',b:'yp',g:12,n:'РИВ ГОШ',r:8,t:'партнёр Плюса'},
+ {w:'e',b:'yp',g:13,n:'Книги',r:10,t:'онлайн и на кассе'},
+ {w:'e',b:'yp',g:14,n:'Музторг',r:8,t:'партнёр Плюса'},
+ {w:'e',b:'yp',g:16,n:'Royal Canin',r:15,t:'партнёр Плюса'},
+ {w:'e',b:'yp',g:17,n:'ADAMAS',r:8,t:'партнёр Плюса'},
+ // Яндекс Про
+ {w:'e',b:'yr',g:1,n:'Кафе и рестораны',r:3,t:'онлайн и на кассе'},
+ {w:'e',b:'yr',g:5,n:'Медицина',r:10,t:'онлайн и на кассе'},
+ {w:'e',b:'yr',g:5,n:'Аптеки',r:8,t:'онлайн и на кассе'},
+ {w:'e',b:'yr',g:6,n:'Одежда и обувь',r:9,t:'онлайн и на кассе'},
+ {w:'e',b:'yr',g:7,n:'Товары для дома',r:5,t:'онлайн и на кассе'},
+ {w:'e',b:'yr',g:14,n:'Кино',r:2,t:'онлайн и на кассе'},
+ // Альфа-Банк
+ {w:'e',b:'al',g:7,n:'АВТОРУСЬ',r:10,t:'выбранная категория'},
+ {w:'e',b:'al',g:9,n:'Цифровые товары',r:5,t:'выбранная категория'},
+ {w:'e',b:'al',g:12,n:'РИВ ГОШ',r:19,t:'выбранная категория'},
+ // Ozon Банк
+ {w:'e',b:'oz',g:0,n:'Дикси Доставка',r:15},
+ {w:'e',b:'oz',g:0,n:'Яндекс Лавка',r:7},
+ {w:'e',b:'oz',g:1,n:'Додо Пицца',r:10,t:'партнёр'},
+ {w:'e',b:'oz',g:3,n:'Топливо и АЗС',r:5},
+ {w:'e',b:'oz',g:14,n:'Развлечения',r:5},
+ // Т-Банк
+ {w:'e',b:'tb',g:0,n:'Пятёрочка в Городе',r:12,t:'партнёр'},
+ {w:'e',b:'tb',g:7,n:'Автоуслуги',r:5},
+ {w:'e',b:'tb',g:11,n:'Все покупки',r:1},
+ {w:'e',b:'tb',g:13,n:'Книги и канцтовары',r:5},
+ // Сбербанк
+ {w:'e',b:'sb',g:0,n:'Супермаркеты',r:2,t:'со СберПрайм'},
+ {w:'e',b:'sb',g:2,n:'Транспорт',r:10,t:'со СберПрайм'},
+ {w:'e',b:'sb',g:4,n:'Товары для детей',r:5,t:'со СберПрайм'},
+ {w:'e',b:'sb',g:7,n:'Автоуслуги',r:10,t:'со СберПрайм'},
+ {w:'e',b:'sb',g:11,n:'Все покупки',r:1,t:'по дебетовой карте, со СберПрайм'},
+ // ===== Анастасия =====
+ // Яндекс Пэй
+ {w:'a',b:'yp',g:0,n:'Супермаркеты',r:7,t:'онлайн и на кассе'},
+ {w:'a',b:'yp',g:1,n:'Кафе, бары и рестораны',r:5,t:'онлайн и на кассе'},
+ {w:'a',b:'yp',g:2,n:'Яндекс Такси',r:5,t:'Комфорт, Комфорт+ и Ultima'},
+ {w:'a',b:'yp',g:6,n:'Одежда и обувь',r:5,t:'онлайн и на кассе'},
+ {w:'a',b:'yp',g:11,n:'Все покупки',r:2,t:'онлайн и на кассе'},
+ // Т-Банк
+ {w:'a',b:'tb',g:0,n:'Супермаркеты в Городе',r:17,t:'партнёр'},
+ {w:'a',b:'tb',g:5,n:'Аптеки Здравсити',r:7,t:'партнёр'},
+ {w:'a',b:'tb',g:5,n:'Аптеки',r:5},
+ {w:'a',b:'tb',g:15,n:'Маркетплейсы',r:3},
+ // Сбербанк
+ {w:'a',b:'sb',g:0,n:'Супермаркеты',r:2},
+ {w:'a',b:'sb',g:1,n:'Фастфуд',r:4},
+ {w:'a',b:'sb',g:12,n:'Парфюмерия и косметика',r:5}
 ];
-var tab=0,q='',on={};
+var person='e',tab=0,q='',on={};
 var out=document.getElementById('out'),top=document.getElementById('top'),chips=document.getElementById('chips'),qEl=document.getElementById('q');
-var tabs=document.querySelectorAll('.tab');
+var tabs=document.querySelectorAll('.tab'),ptabs=document.querySelectorAll('.ptab');
 function fmt(r){return (r<0?'−':'')+Math.abs(r)+'%';}
 function logo(b){return '<span class="logo" style="background:'+S[b].bg+';color:'+S[b].fg+'">'+S[b].s+'</span>';}
-function items(){return D.filter(function(d){return !on[d.b]&&(!q||(d.n+' '+G[d.g]+' '+S[d.b].n).toLowerCase().includes(q));});}
+function myBanks(){return Object.keys(S).filter(function(b){return D.some(function(d){return d.w===person&&d.b===b;});});}
+function items(){return D.filter(function(d){return d.w===person&&!on[d.b]&&(!q||(d.n+' '+G[d.g]+' '+S[d.b].n).toLowerCase().includes(q));});}
 function sorted(a){return a.slice().sort(function(x,y){return y.r-x.r;});}
 function card(d,best){return '<div class="card'+(best?' best':'')+'">'+logo(d.b)+'<div class="meta"><b>'+d.n+(d.p?'<span class="tag">акция</span>':'')+'</b><span>'+S[d.b].n+(d.t?' · '+d.t:'')+'</span></div><span class="rate">'+fmt(d.r)+'</span></div>';}
 function renderTop(){var t=sorted(items().filter(function(d){return !d.p;})).slice(0,6);top.innerHTML=t.length?'<h2 class="sec">💛 Топ-6 ставок</h2>'+t.map(function(d){return card(d,false);}).join(''):'';}
 function render(){var list=items(),h='';
  if(tab===0){G.forEach(function(g,i){var sec=sorted(list.filter(function(d){return d.g===i;}));if(!sec.length)return;h+='<h2 class="sec">'+g+'</h2>';var bestSet=false;sec.forEach(function(d){var best=!d.p&&!bestSet;if(best)bestSet=true;h+=card(d,best);});});}
- else{Object.keys(S).forEach(function(b){var sec=sorted(list.filter(function(d){return d.b===b;}));h+='<div class="bankhead">'+logo(b)+'<div><b>'+S[b].n+'</b><span>'+S[b].info+'</span></div></div>';h+=sec.length?sec.map(function(d){return card(d,false);}).join(''):'<p class="empty">Нет данных за декабрь</p>';});}
+ else{myBanks().forEach(function(b){var sec=sorted(list.filter(function(d){return d.b===b;}));var info=(person==='a'&&S[b].ia)?S[b].ia:S[b].info;h+='<div class="bankhead">'+logo(b)+'<div><b>'+S[b].n+'</b><span>'+info+'</span></div></div>';h+=sec.length?sec.map(function(d){return card(d,false);}).join(''):'<p class="empty">Нет данных за декабрь</p>';});}
  out.innerHTML=h||'<p class="empty">Ничего не найдено</p>';}
-function chipsRender(){chips.innerHTML=Object.keys(S).map(function(b){return '<button class="chip'+(on[b]?' off':'')+'" type="button" data-b="'+b+'">'+logo(b)+' '+S[b].n+'</button>';}).join('');}
-chips.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;var b=c.dataset.b;on[b]=!on[b];chipsRender();renderTop();render();});
+function chipsRender(){chips.innerHTML=myBanks().map(function(b){return '<button class="chip'+(on[b]?' off':'')+'" type="button" data-b="'+b+'">'+logo(b)+' '+S[b].n+'</button>';}).join('');}
+function refresh(){chipsRender();renderTop();render();}
+chips.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;var b=c.dataset.b;on[b]=!on[b];refresh();});
+ptabs.forEach(function(t){t.addEventListener('click',function(){person=t.dataset.w;ptabs.forEach(function(x){x.classList.toggle('on',x===t);});refresh();});});
 tabs.forEach(function(t,i){t.addEventListener('click',function(){tab=i;tabs.forEach(function(x,j){x.classList.toggle('on',j===i);});render();});});
 qEl.addEventListener('input',function(){q=qEl.value.trim().toLowerCase();renderTop();render();});
-chipsRender();renderTop();render();
+refresh();
 })();
 </script>
 </body>
